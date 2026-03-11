@@ -33,7 +33,7 @@ async fn chat(message: String, app: tauri::AppHandle) -> Result<u64, String> {
 
     std::thread::spawn(move || {
         let output = Command::new("openclaw")
-            .args(["agent", "--agent", "jia", "--message", &message, "--json"])
+            .args(["agent", "--agent", "butler", "--message", &message, "--json"])
             .output();
 
         match output {
