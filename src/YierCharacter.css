@@ -1,0 +1,116 @@
+.yier-container {
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  animation: yier-float 3s ease-in-out infinite;
+  transition: transform 0.2s ease;
+}
+
+.yier-container:hover {
+  transform: scale(1.05);
+}
+
+.yier-container.bounce {
+  animation: yier-bounce 0.6s ease;
+}
+
+.yier-svg {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.1));
+}
+
+/* Floating animation (breathing) */
+@keyframes yier-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* Bounce on click */
+@keyframes yier-bounce {
+  0% { transform: scale(1); }
+  20% { transform: scale(0.9) translateY(5px); }
+  50% { transform: scale(1.1) translateY(-12px); }
+  70% { transform: scale(0.97) translateY(2px); }
+  100% { transform: scale(1) translateY(0); }
+}
+
+/* Arm wave for happy */
+.happy .yier-arm-left {
+  animation: wave-left 0.5s ease-in-out 3;
+  transform-origin: 62px 155px;
+}
+
+.happy .yier-arm-right {
+  animation: wave-right 0.5s ease-in-out 3;
+  transform-origin: 138px 155px;
+}
+
+@keyframes wave-left {
+  0%, 100% { transform: rotate(-20deg); }
+  50% { transform: rotate(-45deg) translateY(-5px); }
+}
+
+@keyframes wave-right {
+  0%, 100% { transform: rotate(20deg); }
+  50% { transform: rotate(45deg) translateY(-5px); }
+}
+
+/* Tear drop */
+.yier-tear {
+  animation: tear-drop 1.5s ease-in-out infinite;
+}
+
+@keyframes tear-drop {
+  0% { opacity: 0; transform: translateY(0); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translateY(8px); }
+}
+
+/* Thinking bubble */
+.yier-thinking {
+  animation: think-pulse 2s ease-in-out infinite;
+}
+
+@keyframes think-pulse {
+  0%, 100% { opacity: 0.7; }
+  50% { opacity: 1; }
+}
+
+/* Sparkles */
+.sparkle-1 {
+  animation: sparkle 1.2s ease-in-out infinite;
+}
+.sparkle-2 {
+  animation: sparkle 1.2s ease-in-out infinite 0.3s;
+}
+.sparkle-3 {
+  animation: sparkle 1.2s ease-in-out infinite 0.6s;
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+/* Shadow breathing */
+.yier-shadow {
+  animation: shadow-breathe 3s ease-in-out infinite;
+}
+
+@keyframes shadow-breathe {
+  0%, 100% { rx: 45; opacity: 0.1; }
+  50% { rx: 40; opacity: 0.15; }
+}
+
+/* Thinking mood - slower float */
+.thinking {
+  animation: yier-float 4s ease-in-out infinite;
+}
+
+/* Sad mood - slower, smaller float */
+.sad {
+  animation: yier-float 5s ease-in-out infinite;
+}
+.sad .yier-svg {
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.05));
+}
